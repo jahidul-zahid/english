@@ -23,3 +23,8 @@
   var a = nav.querySelector(".daynav-days a.active");
   if (a && a.scrollIntoView) a.scrollIntoView({ inline: "center", block: "nearest" });
 })();
+
+/* Register the service worker so the site can be installed and work offline */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
