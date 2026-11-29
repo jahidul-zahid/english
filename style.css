@@ -74,3 +74,14 @@ body.colorful .lesson .said    { color: #7c2d12; background: #fff7ed; border-col
 body.colorful .lesson .correct { color: #166534; background: #f0fdf4; border-color: #22c55e; }
 body.colorful .lesson .natural { color: #1e40af; background: #eff6ff; border-color: #60a5fa; font-weight: 650; }
 .lesson .note { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+
+/* ===== Skill units ===== */
+.unit h3 { margin: 18px 0 6px; font-size: 15px; color: var(--accent); }
+.unit .mist { margin: 6px 0; }
+.unit ul { margin: 6px 0 0; padding-left: 20px; }
+.challenge { background: #fffbea; border-left: 4px solid #f5b800; padding: 10px 13px; border-radius: 8px; }
+details.ans { display: inline-block; margin-left: 8px; vertical-align: top; }
+details.ans summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+details.ans p { margin: 6px 0 0; padding: 8px 12px; background: #f0fdf4; border-left: 4px solid #22c55e; border-radius: 8px; }
+details.archive { margin: 10px 0; }
+details.archive > summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
