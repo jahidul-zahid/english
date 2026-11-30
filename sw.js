@@ -1,5 +1,5 @@
 /* Service worker: lets the app open offline. Bump VERSION when you update pages. */
-const VERSION = "english-practice-v2";
+const VERSION = "english-practice-v3";
 const FILES = [
   "./", "index.html", "style.css", "nav.js", "checker.js", "manifest.json",
   "Day_01_English_Speaking_Practice.html",

@@ -2,7 +2,7 @@
    The API key is typed into the panel and kept only in THIS browser (localStorage). Never put it in the files. */
 (function () {
   var API = "https://generativelanguage.googleapis.com/v1beta/models/";
-  var DEFAULT_MODEL = "gemini-2.5-flash";   // editable in the panel if Google renames models
+  var DEFAULT_MODEL = "gemini-3.8-flash";   // editable in the panel if Google renames models
   var MAX_SECONDS = 60;
   var get = function (k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -37,6 +37,7 @@
     "</aside>";
   document.body.appendChild(root);
   var $ = function (id) { return document.getElementById(id); };
+  if (get("gem_model", "") === "gemini-2.5-flash") set("gem_model", DEFAULT_MODEL);   // migrate old saved model
   $("chk-key").value = get("gem_key", "");
   $("chk-model").value = get("gem_model", DEFAULT_MODEL);
   if (!get("gem_key", "")) $("chk-set").open = true;
