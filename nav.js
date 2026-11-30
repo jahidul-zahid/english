@@ -28,3 +28,6 @@
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 }
+
+/* Load the sentence checker panel on every page */
+(function () { var s = document.createElement("script"); s.src = "checker.js"; document.body.appendChild(s); })();
