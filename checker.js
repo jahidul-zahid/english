@@ -66,8 +66,8 @@
   renderHist();
 
   // ---------- Gemini ----------
-  function callGemini(parts) {
-    var key = get("gem_key", ""), model = get("gem_model", DEFAULT_MODEL);
+  function callOnce(parts, model) {
+    var key = get("gem_key", "");
     if (!key) { $("chk-set").open = true; return Promise.reject(new Error("Add your API key in Settings first.")); }
     return fetch(API + encodeURIComponent(model) + ":generateContent", {
       method: "POST",
@@ -79,11 +79,27 @@
           var m = (j.error && j.error.message) || "Request failed";
           if (r.status === 429) m = "Free limit reached. Wait a minute (or until tomorrow) and try again.";
           else if (r.status === 400 || r.status === 403) m = "API key or model problem: " + m;
-          throw new Error(m);
+          var err = new Error(m); err.status = r.status; throw err;
         }
         var t = ((j.candidates || [{}])[0].content || { parts: [] }).parts.map(function (p) { return p.text || ""; }).join("");
         return JSON.parse(t.replace(/```json|```/g, "").trim());
       });
+    });
+  }
+
+  var FALLBACK_MODEL = "gemini-3.5-flash-lite";   // lighter model, used when the main one is busy
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function callGemini(parts) {
+    var main = get("gem_model", DEFAULT_MODEL);
+    var busy = function (e) { return e.status === 503 || e.status === 500 || e.status === 504; };
+    return callOnce(parts, main).catch(function (e) {
+      if (!busy(e)) throw e;
+      status("Model is busy, retrying…");
+      return wait(1500).then(function () { return callOnce(parts, main); });
+    }).catch(function (e) {
+      if (!busy(e) || main === FALLBACK_MODEL) throw e;
+      status("Trying a lighter model…");
+      return callOnce(parts, FALLBACK_MODEL);
     });
   }
 
