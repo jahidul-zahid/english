@@ -107,3 +107,12 @@ details.archive > summary { cursor: pointer; font-weight: 700; padding: 10px 0; 
 .chk-h { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 @media (max-width: 700px) { #chk-panel { top: auto; width: 100vw; height: 88vh; border-radius: 18px 18px 0 0; transform: translateY(105%); } #chk-panel.open { transform: none; } }
 @media print { #chk { display: none; } }
+
+/* ===== Pronunciation guide ===== */
+.pron { color: #6b21a8; font-size: 14.5px; margin: 4px 0 0; }
+.pron b { color: #4c1d95; }
+body.hide-pron .pron { display: none; }
+li .pron { display: inline-block; margin-top: 2px; }
+
+.chk-pron { color: #6b21a8; font-size: 14px; margin: 6px 0; }
+.chk-pron b { color: #4c1d95; }

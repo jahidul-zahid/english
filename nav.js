@@ -20,6 +20,18 @@
     '<div class="daynav-days">' + days + "</div>" +
     '<a class="daynav-step' + (current >= LAST_DAY ? " off" : "") + '" href="' + file(Math.min(LAST_DAY, current + 1)) + '">Next →</a></div>';
   document.body.insertBefore(nav, document.body.firstChild);
+  var hidden = false; try { hidden = localStorage.getItem("pron_hide") === "1"; } catch (e) {}
+  document.body.classList.toggle("hide-pron", hidden);
+  var tg = document.createElement("a");
+  tg.id = "pronToggle"; tg.href = "#"; tg.className = "daynav-step"; tg.textContent = hidden ? "🔊 Off" : "🔊 On";
+  tg.title = "Show or hide pronunciation guides";
+  tg.onclick = function (e) {
+    e.preventDefault();
+    var h = document.body.classList.toggle("hide-pron");
+    tg.textContent = h ? "🔊 Off" : "🔊 On";
+    try { localStorage.setItem("pron_hide", h ? "1" : "0"); } catch (x) {}
+  };
+  nav.querySelector(".daynav-in").appendChild(tg);
   var a = nav.querySelector(".daynav-days a.active");
   if (a && a.scrollIntoView) a.scrollIntoView({ inline: "center", block: "nearest" });
 })();

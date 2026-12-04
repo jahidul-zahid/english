@@ -16,7 +16,9 @@
     '"heard" (exact transcript or the typed sentence), "is_correct" (true/false), "corrected" (minimal fix, same meaning), ' +
     '"natural" (one natural General American version, or same as corrected), "reason" (one short, simple sentence explaining the main mistake, or empty), ' +
     '"pattern" (one of: plain verb after to/will/can, past tense, missing am/is/are/do/can, question word order, articles, word choice or translated phrase, sentence unfinished or too long, other, none), ' +
-    '"fluency_note" (for audio only: pauses, restarts or unclear words; otherwise empty).';
+    '"fluency_note" (for audio only: pauses, restarts or unclear words; otherwise empty), ' +
+    '"say_it" (how to pronounce the "natural" sentence in General American English, written for a Bangla speaker: mostly Bangla script, Latin letters only for sounds Bangla cannot show; wrap the stressed syllable of each content word in [square brackets]; show American flap T as ড, linking and reductions like ওয়ানা for want to), ' +
+    '"pronunciation_feedback" (for audio only: 1 or 2 specific, kind tips about sounds that did not sound American, for example th, r, v/w, flap T, vowel length or word stress, written in simple Bangla mixed with English words; if unsure from the audio, say what to listen for. Empty for typed text).';
 
   // ---------- UI ----------
   var root = document.createElement("div");
@@ -113,7 +115,9 @@
       '<p><span class="chk-l">Natural</span> ' + esc(r.natural) + "</p>" +
       (r.reason ? "<p>💡 " + esc(r.reason) + "</p>" : "") +
       (r.pattern && r.pattern !== "none" ? '<p class="chk-small">Pattern: ' + esc(r.pattern) + "</p>" : "") +
-      (r.fluency_note ? '<p class="chk-small">🎙️ ' + esc(r.fluency_note) + "</p>" : "") + "</div>";
+      (r.fluency_note ? '<p class="chk-small">🎙️ ' + esc(r.fluency_note) + "</p>" : "") +
+      (r.say_it ? '<p class="chk-pron">🔊 ' + esc(r.say_it).replace(/\[/g, "<b>").replace(/\]/g, "</b>") + "</p>" : "") +
+      (r.pronunciation_feedback ? '<p class="chk-pron">🗣️ ' + esc(r.pronunciation_feedback) + "</p>" : "") + "</div>";
     $("chk-text").value = r.heard || $("chk-text").value;
     var h = hist(); h.push({ t: Date.now(), said: r.heard, ok: ok, fix: r.corrected, natural: r.natural, pattern: r.pattern });
     set("gem_hist", JSON.stringify(h.slice(-300))); renderHist();
