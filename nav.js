@@ -1,7 +1,7 @@
 /* Master navbar. Pages must be named Day_01_English_Speaking_Practice.html, Day_02_..., etc.
    TO ADD A NEW DAY: create the new file, then change LAST_DAY below. Nothing else. */
 (function () {
-  var LAST_DAY = 3;
+  var LAST_DAY = 4;
   var pad = function (n) { return String(n).padStart(2, "0"); };
   var file = function (n) { return "Day_" + pad(n) + "_English_Speaking_Practice.html"; };
   var m = location.pathname.match(/Day_(\d+)_/i);
