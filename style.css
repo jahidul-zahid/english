@@ -116,3 +116,19 @@ li .pron { display: inline-block; margin-top: 2px; }
 
 .chk-pron { color: #6b21a8; font-size: 14px; margin: 6px 0; }
 .chk-pron b { color: #4c1d95; }
+
+/* ===== Pronunciation Lab ===== */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.chip { background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 6px 10px; font-size: 14.5px; }
+.chip a, .lab-step a { color: var(--accent); font-size: 12px; text-decoration: none; margin-left: 4px; }
+.say { border: 1px solid var(--line); background: var(--soft); border-radius: 999px; width: 28px; height: 28px; cursor: pointer; font-size: 12px; vertical-align: middle; }
+.done { display: inline-block; margin: 4px 0 8px; font-weight: 600; cursor: pointer; }
+.scroll { overflow-x: auto; }
+.scroll table { width: 100%; border-collapse: collapse; }
+.scroll td, .scroll th { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+ul.plain { list-style: none; padding: 0; }
+ul.plain li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+#rec { position: fixed; left: 12px; bottom: 12px; z-index: 55; display: flex; gap: 6px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; box-shadow: 0 4px 14px rgba(32,41,56,.15); }
+#rec button { border: 0; border-radius: 999px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--soft); cursor: pointer; }
+#rec button:disabled { opacity: .45; }
+@media print { #rec { display: none; } }

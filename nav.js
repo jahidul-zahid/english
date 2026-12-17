@@ -5,7 +5,8 @@
   var pad = function (n) { return String(n).padStart(2, "0"); };
   var file = function (n) { return "Day_" + pad(n) + "_English_Speaking_Practice.html"; };
   var m = location.pathname.match(/Day_(\d+)_/i);
-  var current = m ? parseInt(m[1], 10) : 1;
+  var onLab = /Pronunciation_Lab/i.test(location.pathname);
+  var current = onLab ? 0 : (m ? parseInt(m[1], 10) : 1);
 
   var days = "";
   for (var i = 1; i <= LAST_DAY; i++) {
@@ -32,6 +33,10 @@
     try { localStorage.setItem("pron_hide", h ? "1" : "0"); } catch (x) {}
   };
   nav.querySelector(".daynav-in").appendChild(tg);
+  var lab = document.createElement("a");
+  lab.href = "Pronunciation_Lab.html"; lab.className = "daynav-step"; lab.textContent = "🗣️ Lab";
+  if (onLab) { lab.style.background = "#315da8"; lab.style.color = "#fff"; }
+  nav.querySelector(".daynav-in").appendChild(lab);
   var a = nav.querySelector(".daynav-days a.active");
   if (a && a.scrollIntoView) a.scrollIntoView({ inline: "center", block: "nearest" });
 })();
