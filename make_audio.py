@@ -43,7 +43,8 @@ def collect():
 
 async def main():
     jobs = collect()
-    todo = {p: t for p, t in jobs.items() if not p.exists() and t}
+    ok = lambda p: p.exists() and p.stat().st_size > 1024      # ignore empty/broken files from a failed run
+    todo = {p: t for p, t in jobs.items() if not ok(p) and t}
     print(f"{len(jobs)} audio files needed, {len(todo)} to generate.")
     if "--dry" in sys.argv:
         for p, t in list(todo.items())[:15]:
@@ -51,18 +52,29 @@ async def main():
         return
     import edge_tts
     (OUT / "lab").mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(4)
-    done = 0
+    sem = asyncio.Semaphore(2)          # gentle: the free service resets the connection if we hit it too fast
+    done = failed = 0
     async def one(p, t):
-        nonlocal done
+        nonlocal done, failed
         async with sem:
-            try:
-                await edge_tts.Communicate(t, VOICE, rate=RATE).save(str(p))
-                done += 1
-                print(f"[{done}/{len(todo)}] {p.name}")
-            except Exception as e:
-                print("FAILED:", p.name, e)
+            for attempt in range(1, 6):
+                tmp = p.with_suffix(".part")
+                try:
+                    await edge_tts.Communicate(t, VOICE, rate=RATE).save(str(tmp))
+                    if tmp.stat().st_size < 1024:
+                        raise RuntimeError("empty audio")
+                    tmp.replace(p)
+                    done += 1
+                    print(f"[{done}/{len(todo)}] {p.name}")
+                    await asyncio.sleep(0.4)
+                    return
+                except Exception as e:
+                    if tmp.exists():
+                        tmp.unlink()
+                    await asyncio.sleep(2 * attempt)      # wait longer after each failure
+            failed += 1
+            print("FAILED (run the script again):", p.name)
     await asyncio.gather(*(one(p, t) for p, t in todo.items()))
-    print("Finished. Upload the audio/ folder.")
+    print(f"Finished. {done} created, {failed} failed.", "Run the script again to retry the failed ones." if failed else "Upload the audio/ folder.")
 
 asyncio.run(main())
