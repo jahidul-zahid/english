@@ -132,3 +132,5 @@ ul.plain li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 #rec button { border: 0; border-radius: 999px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--soft); cursor: pointer; }
 #rec button:disabled { opacity: .45; }
 @media print { #rec { display: none; } }
+
+.say-lg { width: auto; height: auto; padding: 8px 14px; font-size: 14px; border-radius: 10px; margin-top: 4px; }

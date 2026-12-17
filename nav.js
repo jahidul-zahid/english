@@ -48,3 +48,6 @@ if ("serviceWorker" in navigator) {
 
 /* Load the sentence checker panel on every page */
 (function () { var s = document.createElement("script"); s.src = "checker.js"; document.body.appendChild(s); })();
+
+/* Device-voice fallback for lesson audio */
+(function () { if (document.querySelector("article.lesson")) { var s = document.createElement("script"); s.src = "speak.js"; document.body.appendChild(s); } })();

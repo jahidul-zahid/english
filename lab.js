@@ -3,16 +3,23 @@
   var voices = [];
   function loadVoices() { voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }
   if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80); };
+  function deviceVoice(t) {
+    if (!window.speechSynthesis) return alert("Your browser can't speak text. Use the US ↗ links.");
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.85;
+    var v = voices.filter(function (x) { return /en[-_]US/i.test(x.lang); })[0]; if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  var current = null;
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".say");
     if (!b) return;
-    if (!window.speechSynthesis) return alert("Your browser can't speak text. Use the US ↗ links.");
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(b.getAttribute("data-t"));
-    u.lang = "en-US"; u.rate = 0.85;
-    var v = voices.filter(function (x) { return /en[-_]US/i.test(x.lang); })[0];
-    if (v) u.voice = v;
-    speechSynthesis.speak(u);
+    var t = b.getAttribute("data-t");
+    if (current) { current.pause(); current = null; }
+    var a = new Audio("audio/lab/" + slug(t) + ".mp3"); current = a;
+    a.onerror = function () { deviceVoice(t); };
+    a.play().catch(function () { deviceVoice(t); });
   });
 
   var KEY = "lab_done", boxes = document.querySelectorAll("input[data-step]");
